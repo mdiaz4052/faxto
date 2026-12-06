@@ -4,6 +4,7 @@ Run with:  python -m unittest discover -s tests -v
 """
 import base64
 import contextlib
+import datetime
 import io
 import json
 import sys
@@ -96,7 +97,11 @@ class FakeWeb:
         raise sc.FetchError(f"{url}: 404")
 
 
+LONG_AFTER = datetime.date(2027, 6, 1)  # every fixture release is old news by then
+
+
 def run(existing=None, sources=SOURCES, web=None, **kwargs):
+    kwargs.setdefault("today", LONG_AFTER)
     return sc.sync(existing or {}, sources, get=web or FakeWeb(), pause=lambda _: None, **kwargs)
 
 
@@ -243,6 +248,18 @@ class Sync(unittest.TestCase):
         run(existing=sc.tidy(first), sources=sources, web=web)
         self.assertNotIn(url, web.calls)
 
+    def test_recent_release_is_read_again_to_catch_late_links(self):
+        url = "https://artists.landr.com/first-light"
+        sources = dict(SOURCES, smart_links={"first-light": url})
+        early_page = LINKFIRE_PAGE.replace('<a href="http://www.tidal.com/album/534303954">Tidal</a>', "")
+        first, _, _ = run(sources=sources, web=FakeWeb(pages={url: early_page}))
+        self.assertNotIn("tidal", next(r for r in first["releases"] if r["slug"] == "first-light")["links"])
+        ten_days_in = datetime.date(2026, 3, 14)
+        second, notes, _ = run(existing=sc.tidy(first), sources=sources, web=FakeWeb(pages={url: LINKFIRE_PAGE}), today=ten_days_in)
+        release = next(r for r in second["releases"] if r["slug"] == "first-light")
+        self.assertEqual(release["links"]["tidal"], "https://tidal.com/album/534303954")
+        self.assertTrue(any("links found for tidal" in n for n in notes))
+
     def test_same_input_gives_byte_identical_output(self):
         first, _, _ = run(read_links=False)
         second, _, _ = run(existing=json.loads(sc.dump(first)), read_links=False)
@@ -269,6 +286,19 @@ class Covers(unittest.TestCase):
             self.assertEqual((root / release["cover"]).read_bytes(), self.JPEG)
             self.assertIsNone(sc.ensure_cover(release, root, get=get))
             self.assertEqual(len(calls), 1)
+
+    def test_same_picture_on_another_apple_host_is_not_fetched_again(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root, release = Path(tmp), self.release()
+            sc.ensure_cover(release, root, get=lambda url, **_: self.JPEG)
+            saved_source = release["cover_source"]
+            release["_artwork"] = saved_source.replace("is1-ssl", "is4-ssl")
+
+            def must_not_fetch(url, **_):
+                raise AssertionError("fetched a cover it already had")
+
+            self.assertIsNone(sc.ensure_cover(release, root, get=must_not_fetch))
+            self.assertEqual(release["cover_source"], saved_source)
 
     def test_cover_must_be_a_jpeg_from_apple(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -312,7 +342,7 @@ class EndToEnd(unittest.TestCase):
     def go(self, *flags, **kwargs):
         get = self.web(**kwargs)
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
-            code = sc.main(["--root", str(self.root), *flags], get=get)
+            code = sc.main(["--root", str(self.root), *flags], get=get, today=LONG_AFTER)
         return code, get.calls
 
     def test_first_run_writes_catalog_and_covers(self):

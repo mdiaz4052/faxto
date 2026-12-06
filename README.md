@@ -44,6 +44,9 @@ under `smart_links`:
 
 The name on the left is the release's `slug` from `catalog.json`.
 
+For the first 45 days after a release, every run reads its smart link again,
+so a service that lists it late shows up by itself.
+
 ### What it will not do
 
 - **Delete a release.** If Apple returns nothing one day, the run fails and

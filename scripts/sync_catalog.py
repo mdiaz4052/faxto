@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import datetime
 import html
 import json
 import os
@@ -45,6 +46,9 @@ SMART_LINK_GUESS = "https://release.landr.com/{slug}"
 # A release counts as fully linked once these are known; until then its
 # smart-link page is read again on every run.
 WANTED_LINKS = ("spotify", "youtube_music")
+# Services often list a new release days apart, so a recent release has its
+# smart-link page read on every run to pick up the late ones.
+RECENT_DAYS = 45
 
 
 class FetchError(Exception):
@@ -285,13 +289,20 @@ def unique_slug(title: str, date: str, apple_id, taken: set) -> str:
     return slug
 
 
-def needs_links(release: dict) -> bool:
+def needs_links(release: dict, today: datetime.date) -> bool:
     links = release.get("links", {})
-    return any(not links.get(service) for service in WANTED_LINKS)
+    if any(not links.get(service) for service in WANTED_LINKS):
+        return True
+    try:
+        released = datetime.date.fromisoformat(release.get("date", ""))
+    except ValueError:
+        return False
+    return (today - released).days <= RECENT_DAYS
 
 
-def sync(existing: dict, sources: dict, get=http_get, pause=time.sleep, read_links: bool = True) -> tuple[dict, list, list]:
+def sync(existing: dict, sources: dict, get=http_get, pause=time.sleep, read_links: bool = True, today: datetime.date | None = None) -> tuple[dict, list, list]:
     """Return (new catalog, notes, warnings). Raises FetchError if Apple fails."""
+    today = today or datetime.date.today()
     notes: list = []
     warnings: list = []
     artist_id = int(sources["apple_artist_id"])
@@ -341,7 +352,7 @@ def sync(existing: dict, sources: dict, get=http_get, pause=time.sleep, read_lin
     if read_links:
         explicit = sources.get("smart_links", {})
         for release in releases:
-            if not needs_links(release):
+            if not needs_links(release, today):
                 continue
             slug = release["slug"]
             given = explicit.get(slug) or release.get("links", {}).get("smart")
@@ -401,7 +412,9 @@ def ensure_cover(release: dict, root: Path, get=http_get) -> str | None:
         return None
     relative = f"catalog/covers/{release['slug']}.jpg"
     target = root / relative
-    if target.exists() and release.get("cover_source") == source:
+    # Apple serves the same picture from several hosts; only the path matters.
+    same_picture = urllib.parse.urlsplit(release.get("cover_source", "")).path == urllib.parse.urlsplit(source).path
+    if target.exists() and same_picture:
         release["cover"] = relative
         return None
     host = urllib.parse.urlsplit(source).hostname or ""
@@ -469,7 +482,7 @@ def summary(catalog: dict, notes: list, warnings: list, changed: bool, check: bo
     return "\n".join(lines) + "\n"
 
 
-def main(argv=None, get=http_get) -> int:
+def main(argv=None, get=http_get, today: datetime.date | None = None) -> int:
     parser = argparse.ArgumentParser(description="Sync FaXto's catalog from Apple and LANDR.")
     parser.add_argument("--check", action="store_true", help="show what would change; write nothing")
     parser.add_argument("--no-links", action="store_true", help="skip reading smart-link pages")
@@ -487,7 +500,7 @@ def main(argv=None, get=http_get) -> int:
     before = catalog_path.read_text(encoding="utf-8") if catalog_path.exists() else ""
 
     try:
-        catalog, notes, warnings = sync(existing, sources, get=get, read_links=not args.no_links)
+        catalog, notes, warnings = sync(existing, sources, get=get, read_links=not args.no_links, today=today)
     except FetchError as error:
         print(f"Apple could not be read, so nothing was changed: {error}", file=sys.stderr)
         return 1
