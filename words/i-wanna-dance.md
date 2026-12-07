@@ -1,5 +1,5 @@
 ---
-line: Sometimes you just have to dance with the Devil himself
+line: Sometimes you have to dance with the Devil himself.
 home_line:
 ---
 
@@ -13,7 +13,9 @@ home_line:
 -->
 
 ## Story
-I was inspired to make this song during Halloween. I was iterating a few drum and bass melodies, and decided to add simple lyrics. The song turned out pretty cool and danceable.
+
+This song came out of Halloween. I was iterating on a few drum and bass melodies and decided to give them simple lyrics. It turned out danceable, and I like it that way.
+
 ## Lyrics
 
 ```
