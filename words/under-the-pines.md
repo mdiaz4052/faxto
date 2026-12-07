@@ -1,5 +1,5 @@
 ---
-line: All we have is what's down below
+line: All we have is what's down below.
 home_line:
 ---
 
@@ -13,7 +13,9 @@ home_line:
 -->
 
 ## Story
-This was one of the first songs I ever generated using Suno, but I withheld from publishing it for months. At first, I was too timid about the blasphemous language, but when I realized people don't react well to boring AI music, I decided to withdraw my fears and publish it. I look forward to doing more bold releases as I keep developing the FaXto project further.
+
+This was one of the first songs I ever generated with Suno, and I held it back for months. At first I was too timid about its blasphemous language. Then I noticed that people don't respond to safe music, so I set the fear aside and published it. I look forward to bolder releases as FaXto keeps developing.
+
 ## Lyrics
 
 ```
