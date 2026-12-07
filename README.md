@@ -3,8 +3,9 @@
 Host for the faxto.music project.
 
 Two things live here besides the pages: **your words**, which you write, and
-**the catalog**, which writes itself. The site does not read either yet. That
-comes with the redesign.
+**the catalog**, which writes itself. The homepage does not read either yet.
+The new site does, and it is being built at
+[faxto.music/next/](https://faxto.music/next/) until you decide to switch.
 
 ## Your words
 
@@ -123,6 +124,23 @@ so a service that lists it late shows up by itself.
 GitHub pauses timers in a public repository that has had no activity for 60
 days. Turning the timer back on is one click on the Actions tab.
 
+## The new site, at /next/
+
+`next/` is the redesign: the releases as glass windows, the catalog as a list,
+your words in a pane beside it. It is three plain files and reads
+`catalog/catalog.json` and `catalog/words.json` in the visitor's browser, so a
+new release, a new cover or an edit to your words shows up there by itself.
+
+- **Nothing links to it**, and it asks search engines not to list it. That one
+  line in `next/index.html` comes out when it becomes the homepage.
+- **Listening opens the store** in a new tab for now. Players that load in place
+  are the next step.
+- **A link to one release** looks like `faxto.music/next/#/sacrilegium`, and to
+  one movement like `#/sacrilegium/03`.
+- **Each release's colour** is worked out from its cover in the browser.
+- **The fonts** are in `next/fonts/` with their licence, so the page asks no
+  other site for anything.
+
 ## Files
 
 | Path | What it is |
@@ -134,5 +152,6 @@ days. Turning the timer back on is one click on the Actions tab.
 | `catalog/sources.json` | The artist's Apple ID and any smart links given by hand. |
 | `scripts/sync_catalog.py` | Builds the catalog. Plain Python, nothing to install. |
 | `scripts/build_words.py` | Gathers the words. Plain Python, nothing to install. |
-| `tests/` | Checks for both scripts. `python -m unittest discover -s tests` |
+| `next/` | The new site, built beside the old one until you switch. |
+| `tests/` | Checks for the scripts and the new site's file paths. `python -m unittest discover -s tests` |
 | `.github/workflows/sync-catalog.yml` | The timer. |

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-root="../" data-light="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FaXto</title>
+<meta name="description" content="FaXto is an experimental absurdist music project: sacred forms, machine production, and meaning declared against the Grand Cosmic Void.">
+<!-- Preview build. Remove this line when the page becomes the homepage. -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/space-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script>
+// Set the light before the first paint so the page never flashes the wrong hour.
+(function () {
+  var h = new Date().getHours();
+  document.documentElement.dataset.light = h < 5 || h >= 20 ? 'night' : h < 8 ? 'dawn' : h < 17 ? 'day' : 'dusk';
+})();
+</script>
+<script src="site.js" defer></script>
+</head>
+<body>
+<div class="root">
+  <header class="top">
+    <a class="brand" href="#nave"><span class="mark" aria-hidden="true">ƒ</span>FaXto</a>
+    <span class="office hide-s">Office of the Grand Cosmic Void</span>
+    <span class="today" id="today"></span>
+  </header>
+
+  <div class="vers">
+    <p><span class="vr" aria-hidden="true">V</span> The universe promises nothing and explains less.</p>
+    <p><span class="vr" aria-hidden="true">R</span> This work sings back regardless.</p>
+  </div>
+
+  <section id="nave" aria-label="Nave">
+    <p class="tab"><span>0: nave</span><span id="nave-note">tuning</span></p>
+    <div class="deck" id="deck"></div>
+    <div class="pager">
+      <button type="button" id="newer" aria-label="Newer release">‹</button>
+      <span id="count" aria-live="polite"></span>
+      <button type="button" id="older" aria-label="Older release">›</button>
+    </div>
+    <div class="bays" id="bays">
+      <p class="wait" id="wait">Reading the catalog.</p>
+    </div>
+  </section>
+
+  <main>
+    <section id="ordo" class="box" aria-label="Catalog">
+      <p class="tab">1: ordo</p>
+      <p class="cmd"><span class="gt">&gt;</span> ls --newest</p>
+      <div id="rows"></div>
+      <p class="mute" id="tally"></p>
+    </section>
+
+    <section id="verba" class="box" aria-label="Words">
+      <p class="tab">2: verba</p>
+      <p class="cmd"><span class="gt">&gt;</span> cat <span id="cat-slug"></span></p>
+      <div id="words"></div>
+      <div id="out" role="status"></div>
+      <div class="prompt">
+        <label for="cmd" class="gt">&gt;</label>
+        <input id="cmd" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Command" placeholder="listen hymns, or: hour vespers">
+        <span class="cur" aria-hidden="true"></span>
+      </div>
+      <div class="keys">
+        <button type="button" class="key" id="man">man faxto</button>
+        <a class="key" href="../disclosure.html">cat on-the-machine</a>
+        <a class="key" href="../links.html">ls links/</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="status" id="status">
+    <span>[faxto] <a href="#nave">0:nave*</a> <a href="#ordo">1:ordo</a> <a href="#verba">2:verba</a></span>
+    <span>The machine is the instrument. FaXto is the choosing.</span>
+    <span class="right">
+      <button type="button" id="hour" aria-label="Change the hour of light"></button>
+      <span>129.2 bpm</span>
+    </span>
+  </footer>
+</div>
+<noscript>
+  <p class="noscript">This page builds itself from the catalog with JavaScript. Without it, you can still <a href="../links.html">listen and follow here</a>.</p>
+</noscript>
+</body>
+</html>
