@@ -46,10 +46,14 @@
       "track_titles": {}
     },
     "i-wanna-dance": {
-      "line": "",
+      "line": "Sometimes you just have to dance with the Devil himself",
       "home_line": "",
-      "story": [],
-      "lyrics": {},
+      "story": [
+        "I was inspired to make this song during Halloween. I was iterating a few drum and bass melodies, and decided to add simple lyrics. The song turned out pretty cool and danceable."
+      ],
+      "lyrics": {
+        "1": "I wanna\nI wan-\n(Ah-ahh)\nI wanna\n(I wan-)\n(I wan-)\nI wan-\n(I wan-)\n(I wan-)\n\nDara-ra-ra-ra\n(Dun-dun-dun-dun...)\nDance with the\n(Dun-dun-dun-dun...)\nI wanna dance with the Devil\n(Dance with the Devil)\n(Dance with the Devil)\nCome with me\nLet's burn together\n\nDance with the\n\nI wanna dance with the Devil\n(Dance with the Devil)\n(Dance with the Devil)\nCome with me\nLet's burn together\n\nTogether\nTogether\nLet's burn together\nTogether\n(Together)\n(Together)\n(Together)\n(Together)\n\nHe fell from the sky\nTo join us forever\nAhh-ahh-ahh-ahh\n\n(ooh-ooh-ooh)"
+      },
       "track_titles": {}
     },
     "nos-creemos-algo": {
