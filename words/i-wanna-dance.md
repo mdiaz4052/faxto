@@ -1,5 +1,5 @@
 ---
-line:
+line: Sometimes you have to dance with the Devil himself.
 home_line:
 ---
 
@@ -14,7 +14,51 @@ home_line:
 
 ## Story
 
+This song came out of Halloween. I was iterating on a few drum and bass melodies and decided to give them simple lyrics. It turned out danceable, and I like it that way.
+
 ## Lyrics
 
-```text
+```
+I wanna
+I wan-
+(Ah-ahh)
+I wanna
+(I wan-)
+(I wan-)
+I wan-
+(I wan-)
+(I wan-)
+
+Dara-ra-ra-ra
+(Dun-dun-dun-dun...)
+Dance with the
+(Dun-dun-dun-dun...)
+I wanna dance with the Devil
+(Dance with the Devil)
+(Dance with the Devil)
+Come with me
+Let's burn together
+
+Dance with the
+
+I wanna dance with the Devil
+(Dance with the Devil)
+(Dance with the Devil)
+Come with me
+Let's burn together
+
+Together
+Together
+Let's burn together
+Together
+(Together)
+(Together)
+(Together)
+(Together)
+
+He fell from the sky
+To join us forever
+Ahh-ahh-ahh-ahh
+
+(ooh-ooh-ooh)
 ```
