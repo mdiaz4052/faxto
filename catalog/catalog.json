@@ -1,0 +1,385 @@
+{
+  "schema": 1,
+  "artist": {
+    "name": "FaXto",
+    "apple_id": 1882462363
+  },
+  "releases": [
+    {
+      "slug": "under-the-pines",
+      "number": 9,
+      "title": "Under the Pines",
+      "kind": "single",
+      "date": "2026-12-03",
+      "genre": "Bass",
+      "duration_ms": 144800,
+      "cover": "catalog/covers/under-the-pines.jpg",
+      "cover_source": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/88/90/ad/8890ad1e-a653-a7e3-e840-38f1ab615574/059442329217.png/1200x1200bb.jpg",
+      "tracks": [
+        {
+          "number": 1,
+          "title": "Under the Pines",
+          "duration_ms": 144800,
+          "apple_id": 6842642866
+        }
+      ],
+      "ids": {
+        "amazon": "B0HTS4VT29",
+        "apple": 6842642865,
+        "spotify": "7snOwzbaDO9BAEMKDz1dQF",
+        "youtube_music": "OLAK5uy_kxnkfNhepsq9flVxXR7P1YSacBNwcGQVE"
+      },
+      "links": {
+        "amazon": "https://music.amazon.com/albums/B0HTS4VT29",
+        "apple": "https://music.apple.com/us/album/under-the-pines-single/6842642865",
+        "smart": "https://release.landr.com/under-the-pines",
+        "spotify": "https://open.spotify.com/album/7snOwzbaDO9BAEMKDz1dQF",
+        "youtube_music": "https://music.youtube.com/playlist?list=OLAK5uy_kxnkfNhepsq9flVxXR7P1YSacBNwcGQVE"
+      }
+    },
+    {
+      "slug": "i-wanna-dance",
+      "number": 8,
+      "title": "I Wanna Dance",
+      "kind": "single",
+      "date": "2026-11-06",
+      "genre": "Electronic",
+      "duration_ms": 237120,
+      "cover": "catalog/covers/i-wanna-dance.jpg",
+      "cover_source": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/43/a5/8b/43a58bb6-f0d7-21f4-f323-0deeeb5ba671/991061906939.png/1200x1200bb.jpg",
+      "tracks": [
+        {
+          "number": 1,
+          "title": "I Wanna Dance",
+          "duration_ms": 237120,
+          "apple_id": 6831684887
+        }
+      ],
+      "ids": {
+        "amazon": "B0HQPQTBHF",
+        "apple": 6831684886,
+        "spotify": "0w8WMxBJCzRZLcL68d0njT",
+        "tidal": "576676887",
+        "youtube_music": "OLAK5uy_k6kadW7iLy3gC368POVA4MG9tOvkrhHI0"
+      },
+      "links": {
+        "amazon": "https://music.amazon.com/albums/B0HQPQTBHF",
+        "apple": "https://music.apple.com/us/album/i-wanna-dance-single/6831684886",
+        "smart": "https://release.landr.com/i-wanna-dance",
+        "spotify": "https://open.spotify.com/album/0w8WMxBJCzRZLcL68d0njT",
+        "tidal": "https://tidal.com/album/576676887",
+        "youtube_music": "https://music.youtube.com/playlist?list=OLAK5uy_k6kadW7iLy3gC368POVA4MG9tOvkrhHI0"
+      }
+    },
+    {
+      "slug": "nos-creemos-algo",
+      "number": 7,
+      "title": "Nos Creemos Algo",
+      "kind": "single",
+      "date": "2026-08-12",
+      "genre": "Latin",
+      "duration_ms": 97019,
+      "cover": "catalog/covers/nos-creemos-algo.jpg",
+      "cover_source": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a8/d2/c6/a8d2c65c-8dad-c103-d489-61d7b5039d1e/991048761872.png/1200x1200bb.jpg",
+      "tracks": [
+        {
+          "number": 1,
+          "title": "Nos Creemos Algo",
+          "duration_ms": 97019,
+          "apple_id": 6800922336
+        }
+      ],
+      "ids": {
+        "amazon": "B0HF231Z68",
+        "apple": 6800922335,
+        "spotify": "6rkEXSfyhpvt1oHVsy2HGL",
+        "tidal": "551899169",
+        "youtube_music": "OLAK5uy_lb0-mblp-XDaD44ko07bGkGO8YLK4j5Ic"
+      },
+      "links": {
+        "amazon": "https://music.amazon.com/albums/B0HF231Z68",
+        "apple": "https://music.apple.com/us/album/nos-creemos-algo-single/6800922335",
+        "smart": "https://release.landr.com/nos-creemos-algo",
+        "spotify": "https://open.spotify.com/album/6rkEXSfyhpvt1oHVsy2HGL",
+        "tidal": "https://tidal.com/album/551899169",
+        "youtube_music": "https://music.youtube.com/playlist?list=OLAK5uy_lb0-mblp-XDaD44ko07bGkGO8YLK4j5Ic"
+      }
+    },
+    {
+      "slug": "sacrilegium",
+      "number": 6,
+      "title": "Sacrilegium",
+      "kind": "album",
+      "date": "2026-07-04",
+      "genre": "Alternative",
+      "duration_ms": 1188552,
+      "cover": "catalog/covers/sacrilegium.jpg",
+      "cover_source": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/0f/77/a7/0f77a798-d261-0552-7618-722bad3595c7/991048150157.png/1200x1200bb.jpg",
+      "tracks": [
+        {
+          "number": 1,
+          "title": "Hollow Show",
+          "duration_ms": 125872,
+          "apple_id": 6781317140
+        },
+        {
+          "number": 2,
+          "title": "Paper Crowns",
+          "duration_ms": 189832,
+          "apple_id": 6781317141
+        },
+        {
+          "number": 3,
+          "title": "Mithras",
+          "duration_ms": 118120,
+          "apple_id": 6781317142
+        },
+        {
+          "number": 4,
+          "title": "Syntax",
+          "duration_ms": 246540,
+          "apple_id": 6781317143
+        },
+        {
+          "number": 5,
+          "title": "Adversity",
+          "duration_ms": 197685,
+          "apple_id": 6781317144
+        },
+        {
+          "number": 6,
+          "title": "Divine Absurd",
+          "duration_ms": 168676,
+          "apple_id": 6781317145
+        },
+        {
+          "number": 7,
+          "title": "Commandments",
+          "duration_ms": 141827,
+          "apple_id": 6781317146
+        }
+      ],
+      "ids": {
+        "amazon": "B0H5RLH7HJ",
+        "apple": 6781316916,
+        "spotify": "1iCrezMRBaegmsbiQIgxqq",
+        "tidal": "534303954",
+        "youtube_music": "OLAK5uy_nerU8uHn0rIq9EailM5M8DwAGmBWArdcA"
+      },
+      "links": {
+        "amazon": "https://music.amazon.com/albums/B0H5RLH7HJ",
+        "apple": "https://music.apple.com/us/album/sacrilegium/6781316916",
+        "smart": "https://artists.landr.com/sacrilegium",
+        "spotify": "https://open.spotify.com/album/1iCrezMRBaegmsbiQIgxqq",
+        "tidal": "https://tidal.com/album/534303954",
+        "youtube_music": "https://music.youtube.com/playlist?list=OLAK5uy_nerU8uHn0rIq9EailM5M8DwAGmBWArdcA"
+      }
+    },
+    {
+      "slug": "heresy-parade",
+      "number": 5,
+      "title": "Heresy Parade",
+      "kind": "single",
+      "date": "2026-06-26",
+      "genre": "Adult Alternative",
+      "duration_ms": 245637,
+      "cover": "catalog/covers/heresy-parade.jpg",
+      "cover_source": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/c4/56/ce/c456cef0-903e-7a27-dcc6-8799097b446b/991048232402.png/1200x1200bb.jpg",
+      "tracks": [
+        {
+          "number": 1,
+          "title": "Heresy Parade",
+          "duration_ms": 245637,
+          "apple_id": 6784481874
+        }
+      ],
+      "ids": {
+        "amazon": "B0H6P52QDC",
+        "apple": 6784481723,
+        "spotify": "1oIPlTlvmSejqLUFoS5OSk",
+        "tidal": "536946326",
+        "youtube_music": "OLAK5uy_m7sfG47WzauCHvKCdaUN3Lg3JeTCuek3o"
+      },
+      "links": {
+        "amazon": "https://music.amazon.com/albums/B0H6P52QDC",
+        "apple": "https://music.apple.com/us/album/heresy-parade-single/6784481723",
+        "smart": "https://artists.landr.com/heresy-parade",
+        "spotify": "https://open.spotify.com/album/1oIPlTlvmSejqLUFoS5OSk",
+        "tidal": "https://tidal.com/album/536946326",
+        "youtube_music": "https://music.youtube.com/playlist?list=OLAK5uy_m7sfG47WzauCHvKCdaUN3Lg3JeTCuek3o"
+      }
+    },
+    {
+      "slug": "hymns",
+      "number": 4,
+      "title": "Hymns",
+      "kind": "single",
+      "date": "2026-05-24",
+      "genre": "Vocal",
+      "duration_ms": 190724,
+      "cover": "catalog/covers/hymns.jpg",
+      "cover_source": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a1/80/a2/a180a276-7181-166d-be6a-4f39351cdfbd/991043899990.png/1200x1200bb.jpg",
+      "tracks": [
+        {
+          "number": 1,
+          "title": "Hymns",
+          "duration_ms": 190724,
+          "apple_id": 6772808340
+        }
+      ],
+      "ids": {
+        "amazon": "B0H2T2JQ5X",
+        "apple": 6772808339,
+        "spotify": "2L7rSR8kJUFmYEHWKZjQJz",
+        "tidal": "527667736",
+        "youtube_music": "OLAK5uy_n4850DVj9wJi2GbTxyNvvC2bfOPMsoTJ4"
+      },
+      "links": {
+        "amazon": "https://music.amazon.com/albums/B0H2T2JQ5X",
+        "apple": "https://music.apple.com/us/album/hymns-single/6772808339",
+        "smart": "https://artists.landr.com/hymns",
+        "spotify": "https://open.spotify.com/album/2L7rSR8kJUFmYEHWKZjQJz",
+        "tidal": "https://tidal.com/album/527667736",
+        "youtube_music": "https://music.youtube.com/playlist?list=OLAK5uy_n4850DVj9wJi2GbTxyNvvC2bfOPMsoTJ4"
+      }
+    },
+    {
+      "slug": "both-sides",
+      "number": 3,
+      "title": "Both Sides",
+      "kind": "single",
+      "date": "2026-05-01",
+      "genre": "Alternative Country",
+      "duration_ms": 241400,
+      "cover": "catalog/covers/both-sides.jpg",
+      "cover_source": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d5/12/11/d512110d-914b-aa21-cc39-5e063a0985d2/991043427803.png/1200x1200bb.jpg",
+      "tracks": [
+        {
+          "number": 1,
+          "title": "Both Sides",
+          "duration_ms": 241400,
+          "apple_id": 1892084556
+        }
+      ],
+      "ids": {
+        "amazon": "B0GWN9SNC7",
+        "apple": 1892084554,
+        "spotify": "1QIWm5cfq1GxfbV5KFjpJO",
+        "tidal": "514564963",
+        "youtube_music": "OLAK5uy_lTZOhkE2vuXymCddQSXmBne6BDngFbgdg"
+      },
+      "links": {
+        "amazon": "https://music.amazon.com/albums/B0GWN9SNC7",
+        "apple": "https://music.apple.com/us/album/both-sides-single/1892084554",
+        "smart": "https://artists.landr.com/faxto.both-sides",
+        "spotify": "https://open.spotify.com/album/1QIWm5cfq1GxfbV5KFjpJO",
+        "tidal": "https://tidal.com/album/514564963",
+        "youtube_music": "https://music.youtube.com/playlist?list=OLAK5uy_lTZOhkE2vuXymCddQSXmBne6BDngFbgdg"
+      }
+    },
+    {
+      "slug": "deluded",
+      "number": 2,
+      "title": "Deluded",
+      "kind": "single",
+      "date": "2026-04-02",
+      "genre": "Indie Pop",
+      "duration_ms": 187320,
+      "cover": "catalog/covers/deluded.jpg",
+      "cover_source": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/84/62/10/846210c5-8004-f88f-db13-346086cd1f1e/991043368342.png/1200x1200bb.jpg",
+      "tracks": [
+        {
+          "number": 1,
+          "title": "Deluded",
+          "duration_ms": 187320,
+          "apple_id": 1890284235
+        }
+      ],
+      "ids": {
+        "amazon": "B0GVVSNPJ1",
+        "apple": 1890284234,
+        "spotify": "3LYvwufCALcfNNRThvmaKR",
+        "tidal": "512655920",
+        "youtube_music": "OLAK5uy_lcmXqj9UcqRiUFwsxA4S51-vzh3ed1KDU"
+      },
+      "links": {
+        "amazon": "https://music.amazon.com/albums/B0GVVSNPJ1",
+        "apple": "https://music.apple.com/us/album/deluded-single/1890284234",
+        "smart": "https://artists.landr.com/deluded",
+        "spotify": "https://open.spotify.com/album/3LYvwufCALcfNNRThvmaKR",
+        "tidal": "https://tidal.com/album/512655920",
+        "youtube_music": "https://music.youtube.com/playlist?list=OLAK5uy_lcmXqj9UcqRiUFwsxA4S51-vzh3ed1KDU"
+      }
+    },
+    {
+      "slug": "singularity",
+      "number": 1,
+      "title": "Singularity",
+      "kind": "album",
+      "date": "2026-03-04",
+      "genre": "IDM/Experimental",
+      "duration_ms": 1800000,
+      "cover": "catalog/covers/singularity.jpg",
+      "cover_source": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/29/57/d2/2957d25e-3768-4471-6936-63c624111d1d/991043082330.png/1200x1200bb.jpg",
+      "tracks": [
+        {
+          "number": 1,
+          "title": "Entropy Love",
+          "duration_ms": 299760,
+          "apple_id": 1882465292
+        },
+        {
+          "number": 2,
+          "title": "Gravity",
+          "duration_ms": 269840,
+          "apple_id": 1882465294
+        },
+        {
+          "number": 3,
+          "title": "Distilling the Void",
+          "duration_ms": 253600,
+          "apple_id": 1882465295
+        },
+        {
+          "number": 4,
+          "title": "Self - Checkout",
+          "duration_ms": 261200,
+          "apple_id": 1882465296
+        },
+        {
+          "number": 5,
+          "title": "Defect Condensate",
+          "duration_ms": 320960,
+          "apple_id": 1882465297
+        },
+        {
+          "number": 6,
+          "title": "But I Know",
+          "duration_ms": 222120,
+          "apple_id": 1882465298
+        },
+        {
+          "number": 7,
+          "title": "A Trillion Infinite Nothings",
+          "duration_ms": 172520,
+          "apple_id": 1882465300
+        }
+      ],
+      "ids": {
+        "amazon": "B0GR6NGKJ7",
+        "apple": 1882465291,
+        "spotify": "6OvafFGMSoxThwT4TL6XB7",
+        "tidal": "504285309",
+        "youtube_music": "OLAK5uy_kntixhWRKHUZA-qRQFJDhbNsb2Mdnz8E4"
+      },
+      "links": {
+        "amazon": "https://music.amazon.com/albums/B0GR6NGKJ7",
+        "apple": "https://music.apple.com/us/album/singularity/1882465291",
+        "smart": "https://artists.landr.com/singularity",
+        "spotify": "https://open.spotify.com/album/6OvafFGMSoxThwT4TL6XB7",
+        "tidal": "https://tidal.com/album/504285309",
+        "youtube_music": "https://music.youtube.com/playlist?list=OLAK5uy_kntixhWRKHUZA-qRQFJDhbNsb2Mdnz8E4"
+      }
+    }
+  ]
+}
