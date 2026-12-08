@@ -133,8 +133,10 @@ new release, a new cover or an edit to your words shows up there by itself.
 
 - **Nothing links to it**, and it asks search engines not to list it. That one
   line in `next/index.html` comes out when it becomes the homepage.
-- **Listening opens the store** in a new tab for now. Players that load in place
-  are the next step.
+- **Pressing play loads the store's own player** on the page, under the
+  windows: Apple Music, Spotify or YouTube, whichever the visitor picked.
+  Nothing from a store loads before that press. Apple Music can open a single
+  movement; Spotify and YouTube open the whole release for now.
 - **A link to one release** looks like `faxto.music/next/#/sacrilegium`, and to
   one movement like `#/sacrilegium/03`.
 - **Each release's colour** is worked out from its cover in the browser.

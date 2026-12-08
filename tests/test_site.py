@@ -39,6 +39,20 @@ class SiteFiles(unittest.TestCase):
         self.assertTrue((base / "catalog" / "catalog.json").exists())
         self.assertTrue((base / "catalog" / "words.json").exists())
 
+    def test_no_store_player_ships_with_the_page(self):
+        # The promise to visitors: nothing from a store loads until they press play.
+        html = (SITE / "index.html").read_text(encoding="utf-8")
+        self.assertNotIn("<iframe", html.lower())
+        remote = [r for r in re.findall(r'(?:href|src)="([^"]+)"', html) if re.match(r"^(?:https?:)?//", r)]
+        self.assertEqual(remote, [], "index.html should not load anything from another site")
+
+    def test_players_come_only_from_the_three_stores(self):
+        js = (SITE / "site.js").read_text(encoding="utf-8")
+        hosts = set(re.findall(r"https://([a-z0-9.-]+\.[a-z]{2,})", js))
+        allowed = {"open.spotify.com", "www.youtube-nocookie.com"}
+        self.assertTrue(hosts <= allowed, f"unexpected hosts in site.js: {sorted(hosts - allowed)}")
+        self.assertIn("embed.music.apple.com", js)
+
     def test_script_reads_the_files_the_sync_writes(self):
         js = (SITE / "site.js").read_text(encoding="utf-8")
         self.assertIn("catalog/catalog.json", js)
