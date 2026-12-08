@@ -1,6 +1,6 @@
 /* faxto.music: the nave and the office.
    The page is one screen of three windows: 0 nave (the releases as glass),
-   1 ordo (the catalog list), 2 verba (words and the command line).
+   1 ordo (the catalog list), 2 verba (lyrics and story).
    Everything it shows is read from catalog/catalog.json and catalog/words.json. */
 
 @font-face { font-family: "Big Shoulders Display"; font-style: normal; font-weight: 900; font-display: swap; src: url(fonts/big-shoulders-display-latin-900-normal.woff2) format("woff2"); }
@@ -36,7 +36,6 @@ a:hover { color: var(--red); }
 button { font: inherit; color: inherit; cursor: pointer; }
 p { margin: 0; }
 :focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
-input::placeholder { color: var(--mute); opacity: 1; }
 
 .root { min-height: 100vh; padding: 24px; display: flex; flex-direction: column; gap: 18px; }
 .root > * { width: 100%; max-width: 1344px; margin: 0 auto; }
@@ -172,17 +171,12 @@ details[open] > summary .tog::after { content: " \2212"; }
 .story > summary { display: flex; justify-content: space-between; align-items: center; min-height: 40px; }
 .story .text { display: flex; flex-direction: column; gap: 10px; padding: 2px 0 16px; max-width: 62ch; color: #d2cdc0; }
 
-#out { display: flex; flex-direction: column; gap: 2px; color: var(--red); white-space: pre-wrap; }
-#out:empty { display: none; }
-#out .plain { color: var(--fg); }
-.prompt { display: flex; align-items: center; gap: 10px; margin-top: auto; border-top: 1px solid var(--rule); padding-top: 10px; }
-.prompt input { flex: 1; min-width: 0; min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--fg); font: inherit; }
-.prompt input:focus { outline: none; }
-.prompt:focus-within { border-top-color: var(--fg); }
-.cur { width: 10px; height: 20px; background: var(--fg); animation: blink 1.1s steps(1) infinite; }
+.foot { display: flex; flex-direction: column; gap: 12px; margin-top: auto; }
+#about { max-width: 62ch; color: #d2cdc0; }
 .keys { display: flex; flex-wrap: wrap; gap: 8px; }
 .key { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border: 1px solid var(--rule); background: none; color: var(--fg); text-decoration: none; }
 .key:hover { border-color: var(--fg); color: var(--fg); }
+.key[aria-expanded="true"] { border-color: var(--fg); }
 
 /* Status line */
 .status { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; padding: 5px 10px; background: var(--fg); color: #0b0b0c; font-size: 12px; }
@@ -193,11 +187,10 @@ details[open] > summary .tog::after { content: " \2212"; }
 .status :focus-visible { outline-color: #0b0b0c; }
 .noscript { max-width: 60ch; margin: 24px auto; padding: 0 24px; }
 
-@keyframes blink { 50% { opacity: 0; } }
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
 .rise { animation: rise .45s ease both; }
 @media (prefers-reduced-motion: reduce) {
-  .cur, .rise { animation: none; }
+  .rise { animation: none; }
   .shade, .pool, .card, .strip, .row, .player .go { transition: none !important; }
 }
 
