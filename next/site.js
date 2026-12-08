@@ -71,7 +71,8 @@
   const CYCLE = ['', 'lauds', 'sext', 'vespers', 'compline'];
   const NEUTRAL = { ink: '#e9e4d8', glow: 'rgba(233, 228, 216, .4)' };
 
-  const S = { list: [], words: {}, sel: '', track: -1, plat: 'spotify', hour: '' };
+  // play: what is loaded in the player, or null. { slug, track, plat }
+  const S = { list: [], words: {}, sel: '', track: -1, plat: 'spotify', hour: '', play: null };
   let bays = [], cards = [], rows = [];
   const inks = {};
 
@@ -171,12 +172,14 @@
               type: 'button', class: 'plat', 'data-k': key, 'aria-pressed': 'false', text: name,
               on: { click: () => setPlatform(key) },
             }))) : null,
-          have.length ? el('a', { class: 'player', id: 'player', target: '_blank', rel: 'noopener' },
+          have.length ? el('button', { type: 'button', class: 'player', id: 'player', on: { click: play } },
             el('span', { class: 'go', 'aria-hidden': 'true' }, el('span', { class: 'tri' })),
             el('span', { class: 'what' },
               el('span', { id: 'player-what' }),
               el('span', { class: 'sub', id: 'player-sub' }))) : null,
-          r.links && r.links.smart ? el('a', { class: 'more', href: r.links.smart, target: '_blank', rel: 'noopener', text: 'every platform ↗' }) : null)));
+          el('p', { class: 'more' },
+            have.length ? el('a', { id: 'direct', target: '_blank', rel: 'noopener' }) : null,
+            r.links && r.links.smart ? el('a', { href: r.links.smart, target: '_blank', rel: 'noopener', text: 'every platform ↗' }) : null))));
   }
 
   function paintBays() {
@@ -289,29 +292,149 @@
     $('words').replaceChildren(...kids);
   }
 
+  /* ---------- players ---------- */
+
+  // Each store's own player. Nothing from a store loads until the visitor presses play.
+  // "exact" says whether the player opens the picked movement or only the whole release.
+
+  const possessive = (name) => name + (name.endsWith('s') ? '’' : '’s');
+
+  function directLink(r, t, key) {
+    const href = r.links[key];
+    if (t && key === 'apple' && t.apple_id) return href + (href.includes('?') ? '&' : '?') + 'i=' + encodeURIComponent(t.apple_id);
+    return href;
+  }
+
+  function appleEmbed(r, t) {
+    let url;
+    try { url = new URL(r.links.apple); } catch (e) { return null; }
+    if (url.protocol !== 'https:' || url.hostname !== 'music.apple.com') return null;
+    url.hostname = 'embed.music.apple.com';
+    const one = t || (r.tracks.length === 1 ? r.tracks[0] : null);
+    const song = one && /^\d+$/.test(String(one.apple_id || '')) ? String(one.apple_id) : '';
+    if (song) url.searchParams.set('i', song);
+    url.searchParams.set('theme', 'dark');
+    return {
+      src: url.href, height: song ? 175 : 450, exact: !t || !!song,
+      allow: 'autoplay *; encrypted-media *; fullscreen *; clipboard-write',
+      sandbox: 'allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation',
+    };
+  }
+
+  function spotifyEmbed(r, t) {
+    const m = /^https:\/\/open\.spotify\.com\/(album|track)\/([A-Za-z0-9]{22})(?:[/?#]|$)/.exec(r.links.spotify || '');
+    if (!m) return null;
+    const song = t && /^[A-Za-z0-9]{22}$/.test(t.spotify_id || '') ? t.spotify_id : '';
+    const kind = song ? 'track' : m[1];
+    return {
+      src: 'https://open.spotify.com/embed/' + kind + '/' + (song || m[2]) + '?theme=0',
+      height: kind === 'album' && r.tracks.length > 1 ? 352 : 152, exact: !t || !!song,
+      allow: 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture',
+    };
+  }
+
+  function youtubeEmbed(r, t) {
+    let url;
+    try { url = new URL(r.links.youtube_music); } catch (e) { return null; }
+    if (url.protocol !== 'https:' || !/(^|\.)youtube\.com$/.test(url.hostname)) return null;
+    const safe = (id) => (/^[A-Za-z0-9_-]{6,}$/.test(id || '') ? id : '');
+    const list = safe(url.searchParams.get('list')), video = safe(url.searchParams.get('v'));
+    if (!list && !video) return null;
+    const base = 'https://www.youtube-nocookie.com/embed/';
+    return {
+      src: (list ? base + 'videoseries?list=' + list + '&' : base + video + '?') + 'autoplay=1&playsinline=1',
+      video: true, exact: !t,
+      allow: 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share',
+      fullscreen: true,
+    };
+  }
+
+  const EMBEDS = { apple: appleEmbed, spotify: spotifyEmbed, youtube_music: youtubeEmbed };
+
+  function embedFor(r, t, key) {
+    return r.links && r.links[key] && EMBEDS[key] ? EMBEDS[key](r, t) : null;
+  }
+
+  function paintStage(reveal) {
+    const stage = $('stage'), frame = $('stage-frame');
+    const r = S.play && bySlug(S.play.slug);
+    const found = r && PLATFORMS.find(([key]) => key === S.play.plat);
+    const t = r && S.play.track >= 0 ? r.tracks[S.play.track] : null;
+    const player = found ? embedFor(r, t, found[0]) : null;
+    if (!player) {
+      S.play = null;
+      stage.hidden = true;
+      frame.replaceChildren();
+      return;
+    }
+    const name = found[1];
+    // Name what the player really holds: the movement only when the store can open it by itself.
+    const what = r.title + (t && player.exact ? ' · ' + p2(t.number) + ' ' + trackTitle(r, t) : '');
+    // The same address means the same player: leave it alone so the music keeps going.
+    const now = frame.firstElementChild;
+    if (!now || now.getAttribute('src') !== player.src) {
+      const node = el('iframe', {
+        src: player.src, allow: player.allow, sandbox: player.sandbox, allowfullscreen: player.fullscreen,
+        referrerpolicy: 'strict-origin-when-cross-origin',
+      });
+      if (player.height) node.style.height = player.height + 'px';
+      frame.className = player.video ? 'video' : '';
+      frame.replaceChildren(node);
+    }
+    frame.firstElementChild.title = what + ', ' + possessive(name) + ' player';
+    $('stage-what').textContent = what;
+    $('stage-on').textContent = 'on ' + name;
+    const direct = $('stage-direct');
+    direct.href = directLink(r, t, found[0]);
+    direct.textContent = 'open in ' + name + ' ↗';
+    stage.hidden = false;
+    if (reveal) stage.scrollIntoView({ block: 'nearest' });
+  }
+
+  function play() {
+    const r = selected(), chosen = platformFor(r);
+    if (!chosen) return;
+    S.play = { slug: r.slug, track: S.track, plat: chosen[0] };
+    paintStage(true);
+    paintListen();
+  }
+
+  function stop() {
+    S.play = null;
+    paintStage();
+    paintListen();
+  }
+
+  // Once a player is open, picking another movement of the same release moves the player to it.
+  function followPlay() {
+    if (!S.play || S.play.slug !== S.sel || S.track < 0 || S.play.track === S.track) return;
+    S.play.track = S.track;
+    paintStage();
+    paintListen();
+  }
+
   /* ---------- selection ---------- */
 
   function paintListen() {
     const r = selected();
     const chosen = platformFor(r);
     document.querySelectorAll('.plat').forEach((b) => b.setAttribute('aria-pressed', String(!!chosen && b.dataset.k === chosen[0])));
-    const link = $('player');
-    if (!link || !chosen) return;
+    const box = $('player');
+    if (!box || !chosen) return;
     const [key, name] = chosen;
     const t = S.track >= 0 ? r.tracks[S.track] : null;
-    let href = r.links[key], scope = 'Opens in ' + name;
-    if (t) {
-      // Apple is the only store whose movement numbers the catalog knows so far.
-      if (key === 'apple' && t.apple_id) {
-        href += (href.includes('?') ? '&' : '?') + 'i=' + encodeURIComponent(t.apple_id);
-        scope = 'Opens this movement in ' + name;
-      } else {
-        scope = 'Opens the whole release in ' + name;
-      }
-    }
-    link.href = href;
+    const player = embedFor(r, t, key);
+    const loaded = !!S.play && S.play.slug === r.slug && S.play.track === S.track && S.play.plat === key;
+    box.disabled = !player;
+    box.setAttribute('aria-pressed', String(loaded));
     $('player-what').textContent = t ? p2(t.number) + ' ' + trackTitle(r, t) : r.title;
-    $('player-sub').textContent = scope + ' ↗';
+    $('player-sub').textContent = !player ? 'No player for this one on ' + name
+      : loaded ? (player.exact ? 'Loaded below ↓' : 'The whole release is loaded below ↓')
+        : player.exact ? 'Plays here, in ' + possessive(name) + ' player'
+          : possessive(name) + ' player opens the whole release';
+    const direct = $('direct');
+    direct.href = directLink(r, t, key);
+    direct.textContent = 'open in ' + name + ' ↗';
   }
 
   function paintTrack() {
@@ -354,6 +477,7 @@
     paintRows();
     paintInk();
     paintTrack();
+    followPlay();
     document.title = r.title + ' · FaXto';
     if (!quiet) writeHash();
     return true;
@@ -362,12 +486,21 @@
   function pickTrack(n) {
     S.track = S.track === n ? -1 : n;
     paintTrack();
+    followPlay();
     writeHash();
   }
 
   function setPlatform(key) {
     S.plat = key;
     remember('faxto.platform', key);
+    // An open player moves to the chosen store, if that store has what is playing.
+    if (S.play && S.play.plat !== key) {
+      const r = bySlug(S.play.slug);
+      if (r && embedFor(r, S.play.track >= 0 ? r.tracks[S.play.track] : null, key)) {
+        S.play.plat = key;
+        paintStage();
+      }
+    }
     paintListen();
   }
 
@@ -480,6 +613,7 @@
     $('newer').addEventListener('click', () => flip(-1));
     $('older').addEventListener('click', () => flip(1));
     $('hour').addEventListener('click', () => setHour(CYCLE[(CYCLE.indexOf(S.hour) + 1) % CYCLE.length]));
+    $('stage-close').addEventListener('click', stop);
     $('about-key').addEventListener('click', (e) => {
       const about = $('about');
       about.hidden = !about.hidden;
