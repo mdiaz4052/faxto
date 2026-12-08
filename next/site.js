@@ -288,60 +288,6 @@
     $('words').replaceChildren(...kids);
   }
 
-  function say(lines, plain) {
-    $('out').replaceChildren(...(lines || []).map((text) => el('p', { class: plain ? 'plain' : '', text })));
-  }
-
-  const HELP = [
-    'listen <name>    open a release or a movement',
-    'hour <name>      lauds, sext, vespers, compline, or now',
-    'man faxto        what this is',
-  ];
-  const MAN = [
-    'FAXTO(1)',
-    'NAME',
-    '    faxto: liturgy despite the silence',
-    'DESCRIPTION',
-    '    An experimental absurdist music project: sacred forms, machine production, and meaning declared against the Grand Cosmic Void.',
-    'SEE ALSO',
-    '    help',
-  ];
-
-  const plainText = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
-
-  function find(query) {
-    const q = plainText(query);
-    if (!q) return null;
-    const release = S.list.find((r) => plainText(r.slug) === q) || S.list.find((r) => plainText(r.title).includes(q));
-    if (release) return { slug: release.slug, track: -1 };
-    for (const r of S.list) {
-      if (!hasLights(r)) continue;
-      const n = r.tracks.findIndex((t) => plainText(trackTitle(r, t)).includes(q));
-      if (n >= 0) return { slug: r.slug, track: n };
-    }
-    return null;
-  }
-
-  function command(raw) {
-    const text = String(raw || '').trim();
-    const low = text.toLowerCase();
-    if (!low) return;
-    if (low === 'help' || low === '?') return say(HELP, true);
-    if (/^man(\s+faxto)?$/.test(low)) return say(MAN, true);
-    const hour = /^hour(?:\s+(\w+))?$/.exec(low);
-    if (hour) {
-      const name = hour[1] || '';
-      if (HOURS[name]) setHour(name);
-      else if (name === 'now' || name === 'clock') setHour('');
-      else return say(['Hours: lauds, sext, vespers, compline, now.']);
-      return say();
-    }
-    const query = low.replace(/^(listen|play|cat)\s+/, '');
-    const hit = find(query);
-    if (hit) select(hit.slug, hit.track);
-    else say(['No transmission called "' + query + '". Try a name from the list, or: help']);
-  }
-
   /* ---------- selection ---------- */
 
   function paintListen() {
@@ -409,7 +355,6 @@
     paintRows();
     paintInk();
     paintTrack();
-    say();
     document.title = r.title + ' · FaXto';
     if (!quiet) writeHash();
     return true;
@@ -536,12 +481,10 @@
     $('newer').addEventListener('click', () => flip(-1));
     $('older').addEventListener('click', () => flip(1));
     $('hour').addEventListener('click', () => setHour(CYCLE[(CYCLE.indexOf(S.hour) + 1) % CYCLE.length]));
-    $('man').addEventListener('click', () => say(MAN, true));
-    $('cmd').addEventListener('keydown', (e) => {
-      if (e.key !== 'Enter') return;
-      const value = e.target.value;
-      e.target.value = '';
-      command(value);
+    $('about-key').addEventListener('click', (e) => {
+      const about = $('about');
+      about.hidden = !about.hidden;
+      e.currentTarget.setAttribute('aria-expanded', String(!about.hidden));
     });
 
     // Swipe the deck.
@@ -560,7 +503,7 @@
       if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) flip(dx < 0 ? 1 : -1);
     }, { passive: true });
 
-    // Left and right walk the nave, unless you are typing.
+    // Left and right walk the nave.
     document.addEventListener('keydown', (e) => {
       if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
       if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
