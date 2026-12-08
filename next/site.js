@@ -66,7 +66,7 @@
 
   /* ---------- state ---------- */
 
-  const PLATFORMS = [['apple', 'Apple Music', 'apple-music'], ['spotify', 'Spotify', 'spotify'], ['youtube_music', 'YouTube', 'youtube']];
+  const PLATFORMS = [['apple', 'Apple Music'], ['spotify', 'Spotify'], ['youtube_music', 'YouTube']];
   const HOURS = { lauds: 'dawn', sext: 'day', vespers: 'dusk', compline: 'night' };
   const CYCLE = ['', 'lauds', 'sext', 'vespers', 'compline'];
   const NEUTRAL = { ink: '#e9e4d8', glow: 'rgba(233, 228, 216, .4)' };
@@ -161,12 +161,12 @@
           el('span', { class: 'halo' }, glass(r, 'great', 'gw', { lights: hasLights(r) })),
           el('span', { class: 'pool', 'aria-hidden': 'true' })),
         el('div', { class: 'info' },
-          el('p', { class: 'cmdline hide-s', id: 'cmdline' }),
           el('h1', { text: r.title }),
           w.line ? el('p', { text: w.line }) : null,
           hasWords(r) ? null : el('p', { class: 'note new', text: 'arrived by itself · words pending' }),
           hasLights(r) ? el('p', { class: 'note', text: roman(r.tracks.length) + ' lights. Pick a movement in the window.' }) : null,
           have.length ? el('div', { class: 'plats', role: 'group', 'aria-label': 'Listen on' },
+            el('span', { class: 'lbl', 'aria-hidden': 'true', text: 'listen on' }),
             have.map(([key, name]) => el('button', {
               type: 'button', class: 'plat', 'data-k': key, 'aria-pressed': 'false', text: name,
               on: { click: () => setPlatform(key) },
@@ -261,7 +261,8 @@
 
   function renderWords() {
     const r = selected(), w = wordsOf(r);
-    $('cat-slug').textContent = r.slug;
+    const has = [Object.keys(w.lyrics || {}).length ? 'lyrics' : '', w.story && w.story.length ? 'story' : ''].filter(Boolean);
+    $('words-title').textContent = r.title + (has.length ? ' · ' + has.join(' and ') : '');
     const kids = [];
     if (!hasWords(r)) {
       kids.push(el('p', { class: 'mute', text: 'This one arrived by itself. Its words are still to come.' }));
@@ -294,8 +295,6 @@
     const r = selected();
     const chosen = platformFor(r);
     document.querySelectorAll('.plat').forEach((b) => b.setAttribute('aria-pressed', String(!!chosen && b.dataset.k === chosen[0])));
-    const cmd = $('cmdline');
-    if (cmd) cmd.replaceChildren(el('span', { class: 'gt', text: '>' }), ' listen ' + pathOf(r) + (chosen ? ' --on ' + chosen[2] : ''));
     const link = $('player');
     if (!link || !chosen) return;
     const [key, name] = chosen;
